@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Find Missing Number</h2>
+<input id="missInput" type="text" placeholder="1,2,4,5,6">
+<button onclick="missingNumber()">Find</button>
+<p id="missOut"></p>
+
+
+    <script>
+        function missingNumber() {
+    let arr = document.getElementById("missInput").value.split(",").map(Number);
+    let n = arr.length + 1;
+    let total = (n * (n + 1)) / 2;
+    let sum = arr.reduce((a,b)=>a+b, 0);
+    document.getElementById("missOut").innerText = total - sum;
+}
+
+    </script>
+    
+</body>
+</html>

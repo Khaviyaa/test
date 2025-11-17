@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+ <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        #box {
+            width: 350px;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+
+           
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        
+        #box:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 5px 18px rgba(0,0,0,0.2);
+        }
+
+        #quote {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        #author {
+            margin-top: 10px;
+            font-style: italic;
+            color: #555;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #4d79ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+
+           
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background: #3359cc;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+</head>
+<body>
+   <h2>Random Quote Generator</h2>
+
+    <div id="box">
+        <p id="status">Click the button to get a quote</p>
+        <p id="quote"></p>
+        <p id="author"></p>
+    </div>
+
+    <button onclick="getQuote()">Get Quote</button>
+
+
+    
+    <script>
+        function getQuote(){
+            document.getElementById("status").textContent="loading..."
+            document.getElementById("quote").textContent=""
+            document.getElementById("author").textContent=""
+
+
+            fetch("https://dummyjson.com/quotes/random")
+            .then(res=> res.json())
+            .then(data=> {
+                document.getElementById("status").textContent="";
+                document.getElementById("quote").textContent=data.quote;
+                document.getElementById("author").textContent=data.author;
+
+         })
+          .catch(error => {
+                    document.getElementById("status").textContent = "Could not fetch quote.";
+                });
+        }
+
+
+        
+
+
+    </script>
+</body>
+</html>

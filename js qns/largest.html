@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Second Largest Number</h2>
+    <input id="secInput" type="text" placeholder="Example: 10,5,8,20,15" />
+    <button onclick="secondLargest()">Find</button>
+    <p id="secOut"></p>
+
+    <script>
+      function secondLargest() {
+      let arr = document.getElementById("secInput").value.split(",").map(Number);
+      arr = [...new Set(arr)];
+      arr.sort((a,b)=>b-a);
+      document.getElementById("secOut").innerText = arr[1];
+      }
+    </script>
+    
+  </body>
+</html>

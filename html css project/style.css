@@ -1,0 +1,182 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #f4f6ff;
+}
+
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #da2edd;
+    padding: 15px 30px;
+    color: white;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+
+.nav1 {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav1 a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav1 a:hover {
+    color: #ffe082;
+}
+
+/* Search bar */
+.search {
+    display: flex;
+    gap: 5px;
+}
+
+.search input {
+    padding: 6px 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+.search button {
+    padding: 7px 15px;
+    border: none;
+    color: white;
+    background: #6d0a5f;
+    cursor: pointer;
+    border-radius: 5px;
+   
+}
+
+.search button:hover {
+    background: #af619c;
+}
+
+
+/* CARD SECTION */
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+   
+}
+
+
+
+.card img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.card h3 {
+    margin: 10px 0;
+}
+
+.card p {
+    color: #555;
+}
+
+.card button {
+    margin-top: 10px;
+    padding: 8px 16px;
+    background: #da2edd;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+   
+}
+
+.card button:hover {
+    background: #890f92;
+}
+
+
+/* FOOTER */
+footer {
+    
+    background: #d121f8;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    margin-top: 40px;
+}
+
+
+@media (max-width: 992px) {
+.container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+  
+    .navbar {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .nav1 {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .container {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .nav1 a {
+        font-size: 15px;
+    }
+
+    .card {
+        padding: 10px;
+    }
+
+    .card button {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+}

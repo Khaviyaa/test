@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Character Frequency</h2>
+<input id="freqInput" type="text" placeholder="Enter word">
+<button onclick="charFrequency()">Count</button>
+<p id="freqOut"></p>
+
+
+<script>
+    function charFrequency() {
+    let str = document.getElementById("freqInput").value;
+    let obj = {};
+    for (let ch of str) obj[ch] = (obj[ch] || 0) + 1;
+    document.getElementById("freqOut").innerText = JSON.stringify(obj);
+}
+</script>
+</body>
+</html>

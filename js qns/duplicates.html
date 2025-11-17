@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h2>Remove Duplicates from Array</h2>
+<input id="dupInput" type="text" placeholder="Example: 1,2,3,2,4">
+<button onclick="removeDuplicates()">Remove</button>
+<p id="dupOut"></p>
+
+<script>
+    function removeDuplicates() {
+    let arr = document.getElementById("dupInput").value.split(",").map(Number);
+    let unique = [...new Set(arr)];
+    document.getElementById("dupOut").innerText = unique;
+}
+</script>
+</body>
+</html>
